@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>四川科舰 - 机械狗线路故障检测系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* 头部样式 */
+        header {
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 20px 0;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .nav-list {
+            display: flex;
+            list-style: none;
+        }
+        .nav-list li {
+            margin-left: 30px;
+        }
+        .nav-list a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        .nav-list a:hover {
+            color: #3498db;
+        }
+        /* banner样式 */
+        .banner {
+            background-color: #34495e;
+            color: #fff;
+            text-align: center;
+            padding: 80px 0;
+        }
+        .banner h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        .banner p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        /* 板块通用样式 */
+        .section {
+            padding: 80px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 60px;
+            color: #2c3e50;
+            position: relative;
+        }
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: #3498db;
+            margin: 15px auto;
+        }
+        /* 痛点板块 */
+        .pain-points {
+            background-color: #fff;
+        }
+        .points-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+        .point-item {
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .point-item:hover {
+            transform: translateY(-5px);
+        }
+        .point-item h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #3498db;
+        }
+        /* 硬件配置板块 */
+        .hardware {
+            background-color: #f9f9f9;
+        }
+        .hardware-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .hardware-table th, .hardware-table td {
+            border: 1px solid #ddd;
+            padding: 15px;
+            text-align: left;
+        }
+        .hardware-table th {
+            background-color: #2c3e50;
+            color: #fff;
+        }
+        .hardware-table tr:nth-child(even) {
+            background-color: #fff;
+        }
+        /* 软件功能板块 */
+        .software {
+            background-color: #fff;
+        }
+        .software-list {
+            list-style: none;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .software-list li {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            font-size: 16px;
+        }
+        .software-list li:last-child {
+            border-bottom: none;
+        }
+        .software-list strong {
+            color: #2c3e50;
+        }
+        /* 优势对比板块 */
+        .comparison {
+            background-color: #f9f9f9;
+        }
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .compare-table th, .compare-table td {
+            border: 1px solid #ddd;
+            padding: 20px;
+            text-align: center;
+        }
+        .compare-table th {
+            background-color: #3498db;
+            color: #fff;
+            font-size: 18px;
+        }
+        .compare-table td {
+            background-color: #fff;
+        }
+        /* 应用场景板块 */
+        .scenarios {
+            background-color: #fff;
+        }
+        .scenarios-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .scenario-item {
+            width: 48%;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        .scenario-item h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        .future-direction {
+            margin-top: 40px;
+            padding: 30px;
+            background-color: #f5f7fa;
+            border-radius: 8px;
+        }
+        .future-direction h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #3498db;
+            text-align: center;
+        }
+        .future-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            list-style: none;
+        }
+        /* 底部样式 */
+        footer {
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 50px 0 20px;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        .footer-info {
+            width: 30%;
+        }
+        .footer-info h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        .footer-contact {
+            width: 30%;
+        }
+        .footer-contact h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        .footer-contact p {
+            margin-bottom: 10px;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 14px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">四川科舰</div>
+            <ul class="nav-list">
+                <li><a href="#pain-points">传统巡检痛点</a></li>
+                <li><a href="#hardware">硬件配置</a></li>
+                <li><a href="#software">软件功能</a></li>
+                <li><a href="#comparison">优势对比</a></li>
+                <li><a href="#scenarios">应用与展望</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!--  banner区域 -->
+    <div class="banner">
+        <div class="container">
+            <h1>机械狗线路故障检测智能化解决方案</h1>
+            <p>高效·精准·安全 - 重新定义线路巡检模式</p>
+        </div>
+    </div>
+
+    <!-- 传统巡检痛点板块 -->
+    <section id="pain-points" class="section pain-points">
+        <div class="container">
+            <h2 class="section-title">传统巡检的痛点</h2>
+            <div class="points-container">
+                <div class="point-item">
+                    <h3>效率低</h3>
+                    <p>极度依赖人力，人力有限导致覆盖范围小，大面积巡检需投入大量时间与人力，难以满足快速检测和及时维护需求。</p>
+                </div>
+                <div class="point-item">
+                    <h3>准确性差</h3>
+                    <p>人员易疲劳、注意力不集中，且经验水平参差不齐，新手难以识别潜在故障，导致故障漏检、误检率高。</p>
+                </div>
+                <div class="point-item">
+                    <h3>安全风险高</h3>
+                    <p>巡检人员需进入狭窄管道（缺氧、有毒气体）、高空环境（坠落风险）及恶劣自然环境（高温、强风），人身安全受威胁。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 硬件配置板块 -->
+    <section id="hardware" class="section hardware">
+        <div class="container">
+            <h2 class="section-title">机械狗巡检系统 - 硬件配置</h2>
+            <table class="hardware-table">
+                <thead>
+                    <tr>
+                        <th>硬件设备</th>
+                        <th>核心参数</th>
+                        <th>功能作用</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>高清摄像头</td>
+                        <td>电压5V；尺寸36×36×16mm；自重150g；带补光灯+算力芯片；支持USB连接</td>
+                        <td>光线昏暗/复杂环境下清晰成像，精准识别线路故障</td>
+                    </tr>
+                    <tr>
+                        <td>红外热成像仪</td>
+                        <td>分辨率256×192；像元12μm；响应波段8-14μm；NETD≤50mK；尺寸17×17×4.7mm</td>
+                        <td>捕捉线路温度细微变化，提前预警故障隐患</td>
+                    </tr>
+                    <tr>
+                        <td>超声波检测仪</td>
+                        <td>尺寸10×10×6.15cm；自重0.5kg；供电3.6V(无线)/6-48V(有线)；频率30-100KHz</td>
+                        <td>捕捉线路局部放电超声波信号，检测潜在故障</td>
+                    </tr>
+                    <tr>
+                        <td>升降台</td>
+                        <td>升降范围0-50cm；速度5-10cm/s；承载＞8kg；精度±0.5cm；电压24V</td>
+                        <td>灵活调整检测高度，适配不同高度线路与复杂场景</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 软件功能板块 -->
+    <section id="software" class="section software">
+        <div class="container">
+            <h2 class="section-title">机械狗巡检系统 - 软件功能</h2>
+            <ul class="software-list">
+                <li><strong>故障判定：</strong>依据《DL/T 664-2016》标准，电缆接头与相邻部位温差超10℃或同批次温差超6℃时，自动判定严重缺陷并报警</li>
+                <li><strong>信号分析：</strong>融合红外热成像与超声波信号，运用STFT、梅尔频谱技术，精准分析电缆局部放电，判断故障类型与严重程度</li>
+                <li><strong>数据处理：</strong>①自动拍摄故障位置照片；②结合雷达/室内定位实现故障定位并实时上传；③生成标准化巡检报告，支持数据回溯</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 优势对比板块 -->
+    <section id="comparison" class="section comparison">
+        <div class="container">
+            <h2 class="section-title">优势对比 - 机械狗VS传统人工巡检（管道场景）</h2>
+            <table class="compare-table">
+                <thead>
+                    <tr>
+                        <th>对比维度</th>
+                        <th>传统人工巡检</th>
+                        <th>机械狗巡检</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>安全性</td>
+                        <td>人员暴露于有毒、高空等危险环境，安全风险高</td>
+                        <td>远程操控，人员无需进入危险区域，零安全风险</td>
+                    </tr>
+                    <tr>
+                        <td>效率与全面性</td>
+                        <td>效率低，受疲劳、经验影响，易漏检</td>
+                        <td>连续检测无疲劳，检测无死角，实时数据分析，效率提升显著</td>
+                    </tr>
+                    <tr>
+                        <td>故障处理时效</td>
+                        <td>现场排查→记录→返回制定方案，耗时久</td>
+                        <td>自动定位故障+实时传图，提前制定方案，处理时效大幅提升</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 应用场景与未来展望板块 -->
+    <section id="scenarios" class="section scenarios">
+        <div class="container">
+            <h2 class="section-title">应用场景与未来展望</h2>
+            <div class="scenarios-container">
+                <div class="scenario-item">
+                    <h3>管道巡检</h3>
+                    <p>机械狗可在管道内自由移动，全方位检测管道内线路状态，及时发现线路破损、老化、接头松动等问题，保障管道线路安全运行。</p>
+                </div>
+                <div class="scenario-item">
+                    <h3>排线检测</h3>
+                    <p>凭借灵活移动能力与可调节检测高度，适配不同高度排线，灵活调整检测位置，确保排线正常运行，提升电力传输稳定性。</p>
+                </div>
+            </div>
+
+            <div class="future-direction">
+                <h3>未来发展方向</h3>
+                <ul class="future-list">
+                    <li><strong>智能化升级：</strong>提升自主决策能力，提高故障识别精度，降低误检、漏检率</li>
+                    <li><strong>领域拓展：</strong>从线路检测延伸至石油化工（管道泄漏、设备监测）、城市基建（桥梁、隧道检测）等领域</li>
+                    <li><strong>技术融合：</strong>与物联网深度结合，实现检测数据互联互通，结合智能管理系统实现设备智能化管理</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部区域 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>四川科舰</h3>
+                    <p>专注于线路故障检测智能化解决方案，以机械狗巡检系统为核心，提供高效、精准、安全的巡检服务，助力各行业安全生产与稳定运行。</p>
+                </div>
+                <div class="footer-contact">
+                    <h3>联系我们</h3>
+                    <p>汇报日期：2025.9</p>
+                    <p>咨询电话：400-XXXX-XXXX</p>
+                    <p>邮箱：contact@sckejian.com</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2025 四川科舰 版权所有 | 机械狗线路故障检测智能化解决方案</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
